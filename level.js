@@ -26,7 +26,9 @@ const copy = {
   }
 };
 const fragment = location.hash.slice(1);
-const valid = /^v1\.[A-Za-z0-9_-]{1,8192}$/.test(fragment);
+// The data comes in short dot-separated chunks (Papaya Peg 1.22), which
+// Messages links in full; the app checks everything else.
+const valid = fragment.length <= 8195 && /^v1(\.[A-Za-z0-9_-]+)+$/.test(fragment);
 const open = document.getElementById('open');
 if (valid) {
   open.href = 'papayapeg://level?v=1&data=' + fragment.slice(3);
